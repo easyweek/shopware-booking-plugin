@@ -1,0 +1,70 @@
+{% block easyweek_booking_cms_el_config %}
+<div class="easyweek-booking-cms-el-config">
+    {% block easyweek_booking_cms_el_config_type %}
+    <mt-select
+        class="easyweek-booking-cms-el-config__field"
+        :model-value="element.config.type.value"
+        :label="$t('easyweek-booking.cms.config.type.label')"
+        :options="typeOptions"
+        :help-text="isButton ? $t('easyweek-booking.cms.config.type.buttonHelp') : null"
+        :hide-clearable-button="true"
+        @update:model-value="setType"
+    />
+    {% endblock %}
+
+    {% block easyweek_booking_cms_el_config_url %}
+    <mt-text-field
+        class="easyweek-booking-cms-el-config__field"
+        :model-value="element.config.url.value"
+        :label="$t('easyweek-booking.cms.config.url.label')"
+        :placeholder="$t('easyweek-booking.cms.config.url.placeholder')"
+        :help-text="$t('easyweek-booking.cms.config.url.helpText')"
+        @update:model-value="setOption('url', $event)"
+    />
+    {% endblock %}
+
+    {% block easyweek_booking_cms_el_config_size %}
+    <div
+        v-if="isEmbed"
+        class="easyweek-booking-cms-el-config__size"
+    >
+        <mt-text-field
+            class="easyweek-booking-cms-el-config__field"
+            :model-value="String(element.config.width.value)"
+            :label="$t('easyweek-booking.cms.config.width.label')"
+            :error="widthError"
+            @update:model-value="setPixels('width', $event)"
+        />
+        <mt-text-field
+            class="easyweek-booking-cms-el-config__field"
+            :model-value="String(element.config.height.value)"
+            :label="$t('easyweek-booking.cms.config.height.label')"
+            :error="heightError"
+            @update:model-value="setPixels('height', $event)"
+        />
+    </div>
+    {% endblock %}
+
+    {% block easyweek_booking_cms_el_config_text %}
+    <mt-text-field
+        v-if="isButton"
+        class="easyweek-booking-cms-el-config__field"
+        :model-value="element.config.text.value"
+        :label="$t('easyweek-booking.cms.config.text.label')"
+        :help-text="$t('easyweek-booking.cms.config.text.helpText')"
+        @update:model-value="setOption('text', $event)"
+    />
+    {% endblock %}
+
+    {% block easyweek_booking_cms_el_config_title %}
+    <mt-text-field
+        v-else
+        class="easyweek-booking-cms-el-config__field"
+        :model-value="element.config.title.value"
+        :label="$t('easyweek-booking.cms.config.title.label')"
+        :help-text="$t('easyweek-booking.cms.config.title.helpText')"
+        @update:model-value="setOption('title', $event)"
+    />
+    {% endblock %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{
+    "easyweek-booking": {
+        "cms": {
+            "label": "EasyWeek booking form",
+            "notice": "Uses the booking link from the plugin settings.",
+            "config": {
+                "type": {
+                    "label": "Type",
+                    "embed": "Booking form inside the page",
+                    "page": "Booking form over the full height of the screen",
+                    "button": "Link that opens the booking form",
+                    "buttonHelp": "Opens the booking form on top of the page. With a booking link of its own, different from the link of the plugin settings, it is an ordinary link to that booking page."
+                },
+                "url": {
+                    "label": "Booking link",
+                    "placeholder": "https://booking.easyweek.io/your-company",
+                    "helpText": "Leave it empty to use the booking link of the plugin settings. A deeper booking link opens a location, a service or a specialist straight away."
+                },
+                "width": {
+                    "label": "Width in pixels"
+                },
+                "height": {
+                    "label": "Height in pixels"
+                },
+                "text": {
+                    "label": "Link text",
+                    "helpText": "Any element with the class easyweek-booking-button opens the booking form, for example a menu item."
+                },
+                "title": {
+                    "label": "Title of the form",
+                    "helpText": "Screen readers read this title out."
+                },
+                "error": {
+                    "pixels": "Enter a whole number above zero, for example 550."
+                }
+            }
+        }
+    }
+}

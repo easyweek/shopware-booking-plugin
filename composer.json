@@ -1,0 +1,48 @@
+{
+    "name": "easyweek/shopware-booking-plugin",
+    "description": "Online appointment booking for Shopware 6 with EasyWeek: a floating Book now button on every page and a booking form for Shopping Experiences.",
+    "version": "1.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "homepage": "https://easyweek.io/business",
+    "authors": [
+        {
+            "name": "EasyWeek",
+            "homepage": "https://easyweek.io/business"
+        }
+    ],
+    "support": {
+        "docs": "https://support.easyweek.io",
+        "source": "https://github.com/easyweek/shopware-booking-plugin"
+    },
+    "require": {
+        "shopware/core": "~6.6.10 || ~6.7.0",
+        "shopware/storefront": "~6.6.10 || ~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "EasyWeek\\Booking\\EasyWeekBooking",
+        "plugin-icon": "src/Resources/config/plugin.png",
+        "copyright": "(c) EasyWeek GmbH",
+        "label": {
+            "de-DE": "EasyWeek Online-Terminbuchung",
+            "en-GB": "EasyWeek Booking"
+        },
+        "description": {
+            "de-DE": "Online-Terminbuchung mit EasyWeek: schwebender Buchungsbutton auf jeder Storefront-Seite und Buchungsformular als Block für Erlebniswelten. In jedem EasyWeek-Tarif enthalten.",
+            "en-GB": "Online appointment booking with EasyWeek: a floating Book now button on every storefront page and a booking form block for Shopping Experiences. Included in every EasyWeek plan."
+        },
+        "manufacturerLink": {
+            "de-DE": "https://easyweek.io/business",
+            "en-GB": "https://easyweek.io/business"
+        },
+        "supportLink": {
+            "de-DE": "https://support.easyweek.io",
+            "en-GB": "https://support.easyweek.io"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "EasyWeek\\Booking\\": "src/"
+        }
+    }
+}

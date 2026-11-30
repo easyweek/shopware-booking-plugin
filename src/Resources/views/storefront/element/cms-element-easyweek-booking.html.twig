@@ -1,0 +1,66 @@
+{# "booking" is a BookingElementStruct; without a valid booking link the element has no data and prints nothing. #}
+{% block element_easyweek_booking %}
+    {% set booking = element.data %}
+
+    {% if booking %}
+        <div class="cms-element-easyweek-booking">
+            {% block element_easyweek_booking_loader %}
+                {% if booking.loader %}
+                    {% sw_include '@Storefront/storefront/component/easyweek-booking/loader.html.twig' with {
+                        loader: booking.loader
+                    } %}
+                {% endif %}
+            {% endblock %}
+
+            {% block element_easyweek_booking_content %}
+                {% if booking.type == 'button' %}
+                    {% block element_easyweek_booking_button %}
+                        {# Only a link to the saved booking link opens the form on top of the page; any other one is a plain link. #}
+                        {% if booking.opensWidget %}
+                            <a href="{{ booking.url }}" class="easyweek-booking-button">{{ booking.text }}</a>
+                        {% else %}
+                            <a href="{{ booking.url }}" class="easyweek-booking-link">{{ booking.text }}</a>
+                        {% endif %}
+                    {% endblock %}
+                {% elseif booking.requireConsent %}
+                    {% block element_easyweek_booking_consent %}
+                        {% if booking.type == 'page' %}
+                            {% set frameAttributes = {
+                                src: booking.url,
+                                title: booking.title,
+                                style: 'border: 0; display: block; width: 100%; height: 100vh; height: -webkit-fill-available; height: 100dvh;',
+                                frameborder: '0',
+                                referrerpolicy: 'origin'
+                            } %}
+                        {% else %}
+                            {% set frameAttributes = {
+                                src: booking.url,
+                                title: booking.title,
+                                style: 'border: 0; max-width: 100%;',
+                                frameborder: '0',
+                                referrerpolicy: 'origin',
+                                width: booking.width,
+                                height: booking.height
+                            } %}
+                        {% endif %}
+
+                        <div class="easyweek-booking-consent" data-easyweek-booking-frame="{{ frameAttributes|json_encode }}">
+                            <p class="easyweek-booking-consent__notice">{{ 'easyweek-booking.consent.notice'|trans|sw_sanitize }}</p>
+                            <button type="button" class="btn btn-primary" data-easyweek-booking-accept="true">
+                                {{ 'easyweek-booking.consent.accept'|trans|sw_sanitize }}
+                            </button>
+                        </div>
+                    {% endblock %}
+                {% elseif booking.type == 'page' %}
+                    {% block element_easyweek_booking_page %}
+                        <iframe src="{{ booking.url }}" title="{{ booking.title }}" style="border: 0; display: block; width: 100%; height: 100vh; height: -webkit-fill-available; height: 100dvh;" frameborder="0" referrerpolicy="origin"></iframe>
+                    {% endblock %}
+                {% else %}
+                    {% block element_easyweek_booking_embed %}
+                        <iframe src="{{ booking.url }}" title="{{ booking.title }}" style="border: 0; max-width: 100%;" frameborder="0" referrerpolicy="origin" width="{{ booking.width }}" height="{{ booking.height }}"></iframe>
+                    {% endblock %}
+                {% endif %}
+            {% endblock %}
+        </div>
+    {% endif %}
+{% endblock %}

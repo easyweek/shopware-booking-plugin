@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title>Booking link</title>
+        <title lang="de-DE">Buchungslink</title>
+
+        <input-field type="url">
+            <name>bookingUrl</name>
+            <label>Booking link</label>
+            <label lang="de-DE">Buchungslink</label>
+            <placeholder>https://booking.easyweek.io/your-company</placeholder>
+            <placeholder lang="de-DE">https://booking.easyweek.io/your-company</placeholder>
+            <helpText>Copy your booking link from your EasyWeek account: Integrations and Apps › Booking Widget (https://my.easyweek.io/apps/widget). The link must start with https://.</helpText>
+            <helpText lang="de-DE">Kopiere deinen Buchungslink aus deinem EasyWeek-Konto: Integrationen und Apps › Buchungs-Widget (https://my.easyweek.io/apps/widget). Der Link muss mit https:// beginnen.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Floating button</title>
+        <title lang="de-DE">Schwebender Button</title>
+
+        <input-field type="bool">
+            <name>floatingButton</name>
+            <label>Floating button</label>
+            <label lang="de-DE">Schwebender Button</label>
+            <helpText>Show the booking button in the corner of every page</helpText>
+            <helpText lang="de-DE">Zeigt den Buchungsbutton in der Ecke jeder Seite</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>buttonText</name>
+            <label>Button text</label>
+            <label lang="de-DE">Button-Text</label>
+            <required>true</required>
+            <maxLength>60</maxLength>
+            <defaultValue>Book now</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showText</name>
+            <label>Show the text next to the icon</label>
+            <label lang="de-DE">Text neben dem Symbol anzeigen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>position</name>
+            <label>Button position</label>
+            <label lang="de-DE">Position des Buttons</label>
+            <required>true</required>
+            <options>
+                <option>
+                    <id>right</id>
+                    <name>Bottom right</name>
+                    <name lang="de-DE">Unten rechts</name>
+                </option>
+                <option>
+                    <id>left</id>
+                    <name>Bottom left</name>
+                    <name lang="de-DE">Unten links</name>
+                </option>
+            </options>
+            <defaultValue>right</defaultValue>
+        </input-field>
+
+        <input-field type="text">
+            <name>buttonBackground</name>
+            <label>Button colour</label>
+            <label lang="de-DE">Farbe des Buttons</label>
+            <placeholder>#58B44B</placeholder>
+            <placeholder lang="de-DE">#58B44B</placeholder>
+            <helpText>A hex colour such as #58B44B. Leave it empty for the EasyWeek green.</helpText>
+            <helpText lang="de-DE">Eine Hex-Farbe wie #58B44B. Leer lassen für das EasyWeek-Grün.</helpText>
+            <maxLength>7</maxLength>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Privacy</title>
+        <title lang="de-DE">Datenschutz</title>
+
+        <input-field type="bool">
+            <name>requireConsent</name>
+            <label>Load the booking widget only after cookie consent</label>
+            <label lang="de-DE">Buchungs-Widget erst nach Cookie-Einwilligung laden</label>
+            <helpText>Adds "EasyWeek online booking" to the cookie settings of the storefront. The button and the booking form load only for visitors who accept it.</helpText>
+            <helpText lang="de-DE">Fügt „EasyWeek Online-Terminbuchung“ zu den Cookie-Einstellungen der Storefront hinzu. Button und Buchungsformular werden nur für Besucher geladen, die zustimmen.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+</config>

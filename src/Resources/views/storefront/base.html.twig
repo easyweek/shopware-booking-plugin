@@ -1,0 +1,15 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_body_script %}
+    {{ parent() }}
+
+    {% block base_body_script_easyweek_booking %}
+        {% set easyweekBookingLoader = easyweek_booking_loader() %}
+
+        {% if easyweekBookingLoader %}
+            {% sw_include '@Storefront/storefront/component/easyweek-booking/loader.html.twig' with {
+                loader: easyweekBookingLoader
+            } %}
+        {% endif %}
+    {% endblock %}
+{% endblock %}

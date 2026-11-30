@@ -1,0 +1,11 @@
+.easyweek-booking-cms-el-config {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &__size {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+}

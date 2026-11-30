@@ -1,0 +1,9 @@
+monolog:
+    channels: ['easyweek_booking']
+    handlers:
+        easyweek_booking:
+            type: rotating_file
+            path: '%kernel.logs_dir%/%easyweek_booking.log_name%.log'
+            level: warning
+            max_files: 14
+            channels: ['easyweek_booking']

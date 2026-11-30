@@ -1,0 +1,39 @@
+{
+    "easyweek-booking": {
+        "cms": {
+            "label": "EasyWeek Buchungsformular",
+            "notice": "Verwendet den Buchungslink aus den Plugin-Einstellungen.",
+            "config": {
+                "type": {
+                    "label": "Typ",
+                    "embed": "Buchungsformular in der Seite",
+                    "page": "Buchungsformular über die volle Bildschirmhöhe",
+                    "button": "Link, der das Buchungsformular öffnet",
+                    "buttonHelp": "Öffnet das Buchungsformular über der Seite. Mit einem eigenen Buchungslink, der vom Link der Plugin-Einstellungen abweicht, ist es ein gewöhnlicher Link zu dieser Buchungsseite."
+                },
+                "url": {
+                    "label": "Buchungslink",
+                    "placeholder": "https://booking.easyweek.io/your-company",
+                    "helpText": "Leer lassen, um den Buchungslink aus den Plugin-Einstellungen zu verwenden. Ein tieferer Buchungslink öffnet direkt einen Standort, eine Dienstleistung oder ein Teammitglied."
+                },
+                "width": {
+                    "label": "Breite in Pixeln"
+                },
+                "height": {
+                    "label": "Höhe in Pixeln"
+                },
+                "text": {
+                    "label": "Linktext",
+                    "helpText": "Jedes Element mit der Klasse easyweek-booking-button öffnet das Buchungsformular, zum Beispiel ein Menüpunkt."
+                },
+                "title": {
+                    "label": "Titel des Formulars",
+                    "helpText": "Screenreader lesen diesen Titel vor."
+                },
+                "error": {
+                    "pixels": "Gib eine ganze Zahl über null ein, zum Beispiel 550."
+                }
+            }
+        }
+    }
+}

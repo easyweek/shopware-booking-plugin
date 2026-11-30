@@ -1,0 +1,44 @@
+{% block easyweek_booking_cms_el %}
+<div class="easyweek-booking-cms-el">
+    {% block easyweek_booking_cms_el_button %}
+    <span
+        v-if="isButton"
+        class="easyweek-booking-cms-el__button"
+    >
+        {{ element.config.text.value }}
+    </span>
+    {% endblock %}
+
+    {% block easyweek_booking_cms_el_form %}
+    <div
+        v-else
+        class="easyweek-booking-cms-el__form"
+    >
+        <svg
+            class="easyweek-booking-cms-el__icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+            <path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9ZM8 13a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm4 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm4 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
+        </svg>
+        <strong class="easyweek-booking-cms-el__label">{{ $t('easyweek-booking.cms.label') }}</strong>
+        <span class="easyweek-booking-cms-el__type">{{ typeLabel }}</span>
+    </div>
+    {% endblock %}
+
+    {% block easyweek_booking_cms_el_link %}
+    <p
+        v-if="hasOwnLink"
+        class="easyweek-booking-cms-el__link"
+    >
+        {{ element.config.url.value }}
+    </p>
+    <p
+        v-else
+        class="easyweek-booking-cms-el__notice"
+    >
+        {{ $t('easyweek-booking.cms.notice') }}
+    </p>
+    {% endblock %}
+</div>
+{% endblock %}

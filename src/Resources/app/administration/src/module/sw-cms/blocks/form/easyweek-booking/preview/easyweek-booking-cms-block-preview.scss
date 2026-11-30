@@ -1,0 +1,30 @@
+.easyweek-booking-cms-block-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+
+    &__icon {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        fill: #58b44b;
+    }
+
+    &__lines {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 6px;
+
+        span {
+            height: 8px;
+            border-radius: 4px;
+            background: #d1d9e0;
+        }
+
+        span:last-child {
+            width: 60%;
+        }
+    }
+}

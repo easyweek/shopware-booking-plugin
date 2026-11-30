@@ -1,0 +1,12 @@
+{
+    "easyweek-booking": {
+        "cookie": {
+            "name": "EasyWeek Online-Terminbuchung",
+            "description": "Lädt den Buchungsbutton und das Buchungsformular von EasyWeek. Das Widget kann die Kampagnenparameter Ihres Besuchs im lokalen Speicher Ihres Browsers ablegen (ew_tracking) und Buchungsstatistiken an die Analyse-Tools weitergeben, die dieser Shop in EasyWeek verbunden hat."
+        },
+        "consent": {
+            "notice": "Das Buchungsformular wird von EasyWeek geladen. Mit dem Anzeigen erklären Sie sich einverstanden, dass Ihre Daten an EasyWeek übermittelt werden.",
+            "accept": "Buchungsformular anzeigen"
+        }
+    }
+}

@@ -1,0 +1,26 @@
+compatibility_date: '2026-11-30'
+
+build:
+  zip:
+    assets:
+      # Builds the administration bundle for Shopware 6.6 (webpack layout) and 6.7 (Vite manifest) in one run.
+      enable_es_build_for_admin: true
+    pack:
+      excludes:
+        paths:
+          - AGENTS.md
+          - catalog
+
+validation:
+  store_compliance: true
+  ignore:
+    # Shopware before 6.7.3 knows only this interface for the cookie settings; 6.7.3 and newer use CookieGroupListener.
+    - identifier: 'phpstan/class.implementsDeprecatedInterface'
+      path: 'src/Cookie/LegacyCookieProvider.php'
+    - identifier: 'phpstan/parameter.deprecatedInterface'
+      path: 'src/Cookie/LegacyCookieProvider.php'
+    - identifier: 'phpstan/classConstant.deprecatedInterface'
+      path: 'src/Resources/config/services.php'
+    # The listener is registered only when Shopware has the event, see services.php; 6.6 does not have these classes.
+    - identifier: 'phpstan/class.notFound'
+      path: 'src/Cookie/CookieGroupListener.php'

@@ -1,0 +1,12 @@
+{
+    "easyweek-booking": {
+        "cookie": {
+            "name": "EasyWeek online booking",
+            "description": "Loads the booking button and the booking form from EasyWeek. The widget can keep the campaign parameters of your visit in the local storage of your browser (ew_tracking) and pass booking statistics to the analytics tools this shop has connected in EasyWeek."
+        },
+        "consent": {
+            "notice": "The booking form is loaded from EasyWeek. By showing it you agree that your data is transferred to EasyWeek.",
+            "accept": "Show booking form"
+        }
+    }
+}

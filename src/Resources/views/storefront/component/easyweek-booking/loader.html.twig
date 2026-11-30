@@ -1,0 +1,95 @@
+{# Prints the EasyWeek loader once per page. "loader" is a LoaderView with JSON that is safe inside a script element. #}
+{% block component_easyweek_booking_loader %}
+    {% if loader.consentJson %}
+        {% block component_easyweek_booking_loader_consent %}
+            <script>
+                (function () {
+                    var config = {{ loader.consentJson|raw }};
+                    var started = false;
+
+                    function consented() {
+                        return ('; ' + document.cookie + ';').indexOf('; ' + config.cookie + '=1;') !== -1;
+                    }
+
+                    function showFrames() {
+                        Array.prototype.forEach.call(document.querySelectorAll('[data-easyweek-booking-frame]'), function (holder) {
+                            var attributes = JSON.parse(holder.getAttribute('data-easyweek-booking-frame'));
+                            var frame = document.createElement('iframe');
+
+                            Object.keys(attributes).forEach(function (name) {
+                                frame.setAttribute(name, attributes[name]);
+                            });
+                            holder.parentNode.replaceChild(frame, holder);
+                        });
+                    }
+
+                    function start() {
+                        if (started || !consented()) {
+                            return;
+                        }
+
+                        started = true;
+                        showFrames();
+
+                        var script = document.createElement('script');
+                        script.src = config.loaderUrl;
+                        script.onload = function () {
+                            if (config.options) {
+                                window.easyweekBooking = new window.EasyWeekWidget(config.options);
+                            }
+                        };
+                        document.head.appendChild(script);
+                    }
+
+                    function onConsentChange() {
+                        if (!started || consented()) {
+                            start();
+
+                            return;
+                        }
+
+                        {# Consent withdrawn: drop what the widget stored and reload the page without it. #}
+                        try {
+                            window.localStorage.removeItem('ew_tracking');
+                        } finally {
+                            window.location.reload();
+                        }
+                    }
+
+                    function onClick(event) {
+                        if (!event.target.closest('[data-easyweek-booking-accept]')) {
+                            return;
+                        }
+
+                        var secure = window.location.protocol === 'https:' ? '; Secure' : '';
+                        document.cookie = config.cookie + '=1; path=/; max-age=' + config.maxAge + '; SameSite=Lax' + secure;
+                        start();
+                    }
+
+                    function init() {
+                        document.addEventListener('click', onClick);
+                        if (document.$emitter) {
+                            document.$emitter.subscribe('CookieConfiguration_Update', onConsentChange);
+                        }
+                        start();
+                    }
+
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', init);
+                    } else {
+                        init();
+                    }
+                })();
+            </script>
+        {% endblock %}
+    {% else %}
+        {% block component_easyweek_booking_loader_script %}
+            <script src="{{ loader.loaderUrl }}"></script>
+        {% endblock %}
+        {% if loader.optionsJson %}
+            {% block component_easyweek_booking_loader_init %}
+                <script>window.easyweekBooking = new EasyWeekWidget({{ loader.optionsJson|raw }});</script>
+            {% endblock %}
+        {% endif %}
+    {% endif %}
+{% endblock %}

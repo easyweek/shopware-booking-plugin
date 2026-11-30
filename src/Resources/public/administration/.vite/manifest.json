@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "js/easy-week-booking-PKKYIBVF.js",
+    "name": "easy-week-booking",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "css/easy-week-booking-KAAEZX4H.css"
+    ]
+  }
+}
