@@ -2,6 +2,8 @@
 
 Shopware 6 plugin that adds [EasyWeek](https://easyweek.io/business) online appointment booking to your shop: a floating "Book now" button on every storefront page, a booking form inside any Shopping Experiences layout, a full booking page and booking links. Clients book a service, a specialist and a free time without leaving your shop.
 
+![The EasyWeek booking form opened on top of a website page](https://userstatic.com/f/34655d89-8c98-4e88-a628-434a0ff1e104.png)
+
 - **Download:** `EasyWeekBooking.zip` from the [releases of this repository](https://github.com/easyweek/shopware-booking-plugin/releases), then Extensions › My extensions › Upload extension
 - **Widget reference:** [Booking widget for developers](https://support.easyweek.io/hc/en-us/articles/19318693889076)
 - **Other ways to add the widget:** [easyweek/widget-example-integration](https://github.com/easyweek/widget-example-integration)
